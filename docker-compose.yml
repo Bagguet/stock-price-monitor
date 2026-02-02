@@ -1,0 +1,9 @@
+services:
+  stock-monitor:
+    build: .
+    container_name: stock-price-monitor
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1

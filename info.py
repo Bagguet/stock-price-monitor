@@ -52,7 +52,6 @@ def main_program():
     with open('stocks.json', 'r') as f:
         data = json.load(f)
     stocks = [item['symbol'] for item in data]
-    prices = []
     header = line_of_message("SYMBOL", "1D", "7D", "30D", True)
 
     message = f"```{header}{'-' * len(header)}\n"
@@ -77,3 +76,5 @@ def main_program():
     content = {}
     content["content"] = message+"```"
     response = requests.post(webhook_url, content)
+    print(f"Response: {response}")
+    
